@@ -6,6 +6,9 @@ using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
 
+
+using CRogers;
+
 namespace QuestCameraKit.WebRTC
 {
     public class WebRTCController : MonoBehaviour
@@ -22,6 +25,8 @@ namespace QuestCameraKit.WebRTC
         [Tooltip("Manager for controlling the passthrough WebCamTexture on Quest devices.")]
         [SerializeField] private WebCamTextureManager passthroughCameraManager;
 
+        public RenderTexture cameraRenderTexture;
+        
         private bool _videoReceivedAndReady;
         private WebCamTexture _webcamTexture;
         private readonly Queue<string> _promptQueue = new();
@@ -50,6 +55,14 @@ namespace QuestCameraKit.WebRTC
                  passthroughCameraManager.WebCamTexture.isPlaying) ||
                 Time.time > timeout);
 
+            if (passthroughCameraManager.enabled == false)
+            {   
+                //passthroughCameraManager.runInEditMode = true;
+                
+                Debug.LogError("WebRTCController: Camera not enabled.");
+                passthroughCameraManager.enabled = true;
+                Debug.LogError($"WebRTCController: Camera is enabled: {passthroughCameraManager.enabled}");
+            }
             if (passthroughCameraManager.WebCamTexture == null || !passthroughCameraManager.WebCamTexture.isPlaying)
             {
                 Debug.LogError("WebRTCController: Camera failed to start.");
@@ -67,6 +80,24 @@ namespace QuestCameraKit.WebRTC
             Debug.Log("WebRTCController: Initialized successfully.");
         }
 
+        private void startMixedRealityCaptureForWebRTC()
+        {
+            // Instead of using WebCamTextureManager.WebCamTexture
+// Use MixedRealityCaptureForWebRTC.MixedRealityTexture
+
+            MixedRealityCaptureForWebRTC captureManager = GetComponent<MixedRealityCaptureForWebRTC>();
+            if (captureManager != null)
+            {
+                // Use RenderTexture directly (most WebRTC implementations support this)
+                RenderTexture mrTexture = captureManager.MixedRealityTexture;
+    
+                // OR if you need Texture2D:
+                Texture2D mrTexture2D = captureManager.GetCurrentFrameAsTexture2D();
+    
+                // OR if you need raw bytes:
+                byte[] frameData = captureManager.GetCurrentFrameBytes();
+            }
+        }
         private void OnDestroy()
         {
             if (webRtcConnection == null)

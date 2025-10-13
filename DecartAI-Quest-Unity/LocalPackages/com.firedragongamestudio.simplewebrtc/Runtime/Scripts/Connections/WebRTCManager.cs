@@ -12,6 +12,9 @@ using Unity.WebRTC;
 using UnityEngine;
 using UnityEngine.UI;
 
+
+
+
 namespace SimpleWebRTC {
     public class WebRTCManager {
         // outboundInitMessage class removed - not needed for new API
@@ -493,6 +496,22 @@ namespace SimpleWebRTC {
                 ws = null;
             }
         }
+
+        // void startMixedRealityCapture()
+        // {
+        //     MixedRealityCaptureForWebRTC captureManager = connectionGameObject.GetComponent<MixedRealityCaptureForWebRTC>();
+        //     if (captureManager != null)
+        //     {
+        //         // Use RenderTexture directly (most WebRTC implementations support this)
+        //         RenderTexture mrTexture = captureManager.MixedRealityTexture;
+        //
+        //         // OR if you need Texture2D:
+        //         Texture2D mrTexture2D = captureManager.GetCurrentFrameAsTexture2D();
+        //
+        //         // OR if you need raw bytes:
+        //         byte[] frameData = captureManager.GetCurrentFrameBytes();
+        //     }
+        // }
 
         // Helper method to find matching closing brace
         private int FindMatchingBrace(string json, int startIndex) {
